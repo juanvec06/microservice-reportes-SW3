@@ -1,17 +1,18 @@
 package com.barbershop.juanvec06.microreportes.Controllers;
 
 import com.barbershop.juanvec06.microreportes.Domain.ReporteService;
+import com.barbershop.juanvec06.microreportes.DTOs.response.*;
 
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
-import java.util.Map;
+import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "*") // Permitir acceso desde Angular
+@CrossOrigin(origins="http://localhost:8081", methods = {RequestMethod.GET})
+//@CrossOrigin(origins = "*") // Permitir acceso desde Angular
 public class ReportesController {
 
     @Autowired
@@ -20,7 +21,7 @@ public class ReportesController {
     // === ROL BARBERO ===
     // Ruta: /barbero/{id}
     @GetMapping("/barbero/{id}")
-    public ResponseEntity<?> getMetricasBarbero(
+    public ResponseEntity<MetricasBarberoDTO> getMetricasBarbero(
             @PathVariable Long id,
             @RequestParam(required = false) Integer mes,
             @RequestParam(required = false) Integer anio) {
@@ -34,7 +35,6 @@ public class ReportesController {
 
     // === ROL ADMINISTRADOR ===
     
-    // Ruta: /admin/servicios (Tendencias)
     @GetMapping("/admin/servicios")
     public ResponseEntity<?> getReporteServicios(
             @RequestParam(required = false) Integer mes,
@@ -42,16 +42,15 @@ public class ReportesController {
         if (mes == null) mes = LocalDate.now().getMonthValue();
         if (anio == null) anio = LocalDate.now().getYear();
         
-        Map<String, Long> data = reporteService.obtenerTendencias(mes, anio);
+        List<TendenciaServicioDTO> data = reporteService.obtenerTendencias(mes, anio);
         if (data.isEmpty()) {
             return ResponseEntity.ok("No se ofrecieron servicios con reserva en el mes seleccionado");
         }
         return ResponseEntity.ok(data);
     }
 
-    // Ruta: /admin/cancelaciones (Cancelaciones e Incidencias)
     @GetMapping("/admin/cancelaciones")
-    public ResponseEntity<?> getReporteCancelaciones(
+    public ResponseEntity<List<CancelacionDiaDTO>> getReporteCancelaciones(
             @RequestParam(required = false) Integer mes,
             @RequestParam(required = false) Integer anio) {
         if (mes == null) mes = LocalDate.now().getMonthValue();
@@ -60,7 +59,6 @@ public class ReportesController {
         return ResponseEntity.ok(reporteService.obtenerCancelaciones(mes, anio));
     }
 
-    // Ruta: /admin/rendimiento (Ocupación de barberos)
     @GetMapping("/admin/rendimiento")
     public ResponseEntity<?> getReporteRendimiento(
             @RequestParam(required = false) Integer mes,
@@ -68,8 +66,8 @@ public class ReportesController {
         if (mes == null) mes = LocalDate.now().getMonthValue();
         if (anio == null) anio = LocalDate.now().getYear();
         
-        var data = reporteService.obtenerRendimiento(mes, anio);
-        if (data.isEmpty() || data.stream().allMatch(d -> (Double)d.get("ocupacionPorcentaje") == 0.0)) {
+        List<RendimientoBarberoDTO> data = reporteService.obtenerRendimiento(mes, anio);
+        if (data.isEmpty() || data.stream().allMatch(d -> d.getOcupacionPorcentaje() == 0.0)) {
              // Nota: El requerimiento dice mostrar mensaje si no hay datos, 
              // aquí devolvemos la lista vacía o mensaje según prefiera el frontend.
              // Para cumplir estricto el PDF "No hay datos...":

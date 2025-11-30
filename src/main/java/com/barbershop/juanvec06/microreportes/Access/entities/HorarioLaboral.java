@@ -1,5 +1,7 @@
 package com.barbershop.juanvec06.microreportes.Access.entities;
 
+import java.time.LocalTime;
+
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -15,6 +17,6 @@ public class HorarioLaboral {
     private Barbero barbero;
     
     private String diaSemana;
-    private String horaInicio;
-    private String horaFin;
+    private LocalTime horaInicio;
+    private LocalTime horaFin;
 }
