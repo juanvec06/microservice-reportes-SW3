@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins="http://localhost:8081", methods = {RequestMethod.GET})
+//@CrossOrigin(origins={"http://localhost:8081","http://localhost:4200"}, methods = {RequestMethod.GET})
 //@CrossOrigin(origins = "*") // Permitir acceso desde Angular
 public class ReportesController {
 
