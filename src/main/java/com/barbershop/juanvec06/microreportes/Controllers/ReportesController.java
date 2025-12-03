@@ -22,7 +22,7 @@ public class ReportesController {
     // Ruta: /barbero/{id}
     @GetMapping("/barbero/{id}")
     public ResponseEntity<MetricasBarberoDTO> getMetricasBarbero(
-            @PathVariable Long id,
+            @PathVariable String id,
             @RequestParam(required = false) Integer mes,
             @RequestParam(required = false) Integer anio) {
         

@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class RendimientoBarberoDTO {
-    private Long barberoId;
+    private String barberoId;
     private String nombre;
     private Double ocupacionPorcentaje;
 }

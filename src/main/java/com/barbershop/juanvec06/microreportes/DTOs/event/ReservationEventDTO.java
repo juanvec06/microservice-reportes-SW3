@@ -38,7 +38,7 @@ public class ReservationEventDTO {
     /**
      * Identificador del barbero asignado a esta reserva.
      */
-    private Long barberId;
+    private String barberId;
 
     /**
      * Fecha y hora de inicio de la cita.

@@ -22,8 +22,8 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
                                         @Param("estados") List<String> estados);
     
     // Para Reporte Individual de Barbero
-    @Query("SELECT r FROM Reserva r WHERE r.barbero.id = :barberoId AND r.inicioProgramado BETWEEN :start AND :end AND r.estado = :estado")
-    List<Reserva> findByBarberoAndFechaAndEstado(@Param("barberoId") Long barberoId,
+    @Query("SELECT r FROM Reserva r WHERE r.barbero.keycloakId = :barberoId AND r.inicioProgramado BETWEEN :start AND :end AND r.estado = :estado")
+    List<Reserva> findByBarberoAndFechaAndEstado(@Param("barberoId") String barberoId,
                                                  @Param("start") LocalDateTime start, 
                                                  @Param("end") LocalDateTime end, 
                                                  @Param("estado") String estado);

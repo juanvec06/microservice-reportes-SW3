@@ -7,18 +7,29 @@ import lombok.Data;
 @Entity
 @Data
 public class Barbero {
+    
+    private String name;
+    private String lastName;
+    private String email;
+
+    private String phone;
+
+    private Boolean availability;
+
+    private Boolean contract;
+
+    private String description;
+
+    private String image;
+
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    
-    @Column(unique = true)
     private String keycloakId;
-    
-    private String apellido;
-    private String nombre;
-    private String descripcion;
-    private String fotoURL;
-    private String estado; // Activo, Inactivo, No disponible
+    private String password;
+
+    public Barbero() {
+    }
+
+   
 }
 
 

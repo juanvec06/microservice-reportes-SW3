@@ -41,18 +41,18 @@ public class DataLoader implements CommandLineRunner {
 
         // Create Barbers
         Barbero b1 = new Barbero();
-        b1.setNombre("Juan");
-        b1.setApellido("Perez");
-        b1.setEstado("Activo");
-        b1.setKeycloakId("k1");
-        b1.setDescripcion("Barbero experto en cortes clásicos");
+        b1.setName("Juan");
+        b1.setLastName("Perez");
+        b1.setAvailability(true);
+        b1.setKeycloakId("testuser");
+        b1.setDescription("Barbero experto en cortes clásicos");
         
         Barbero b2 = new Barbero();
-        b2.setNombre("Carlos");
-        b2.setApellido("Gomez");
-        b2.setEstado("Activo");
+        b2.setName("Carlos");
+        b2.setLastName("Gomez");
+        b2.setAvailability(true);
         b2.setKeycloakId("k2");
-        b2.setDescripcion("Especialista en barbas");
+        b2.setDescription("Especialista en barbas");
 
         barberoRepository.saveAll(Arrays.asList(b1, b2));
 
@@ -118,7 +118,7 @@ public class DataLoader implements CommandLineRunner {
 
         // Completed reservation for b2
         Reserva r3 = new Reserva();
-        r3.setBarbero(b2);
+        r3.setBarbero(b1);
         r3.setServicio(s1);
         r3.setInicioProgramado(now.minusDays(1).withHour(14).withMinute(0));
         r3.setFinProgramado(now.minusDays(1).withHour(14).withMinute(30));

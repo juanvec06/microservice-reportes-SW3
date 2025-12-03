@@ -19,21 +19,21 @@ public class BarberEventListener {
         System.out.println("Recibido evento de Barbero: " + event.getId());
         
         Barbero barbero = barberoRepository.findById(event.getId()).orElse(new Barbero());
-        barbero.setId(event.getId());
+        barbero.setKeycloakId(event.getId());
         
         if (event.getName() != null) {
             String[] parts = event.getName().split(" ", 2);
-            barbero.setNombre(parts[0]);
+            barbero.setName(parts[0]);
             if (parts.length > 1) {
-                barbero.setApellido(parts[1]);
+                barbero.setLastName(parts[1]);
             } else {
-                barbero.setApellido("");
+                barbero.setLastName("");
             }
         }
         
-        barbero.setEstado(Boolean.TRUE.equals(event.getActive()) ? "Activo" : "Inactivo");
+        barbero.setAvailability(Boolean.TRUE.equals(event.getActive()));
         
-        if (barbero.getDescripcion() == null) barbero.setDescripcion("Barbero sincronizado");
+        if (barbero.getDescription() == null) barbero.setDescription("Barbero sincronizado");
         
         barberoRepository.save(barbero);
     }

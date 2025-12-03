@@ -11,5 +11,5 @@ public class WorkshiftEventDTO {
     private String dayOfWeek;
     private LocalTime startTime;
     private LocalTime endTime;
-    private Long barberId;
+    private String barberId;
 }

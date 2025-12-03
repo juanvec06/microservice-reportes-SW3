@@ -34,9 +34,9 @@ public class ReporteService {
         List<Reserva> reservas = reservaRepository.findByFechaAndEstado(inicioMes, finMes, "FINALIZADA");
 
         // Agrupar por barbero
-        Map<Long, Double> minutosPorBarbero = reservas.stream()
+        Map<String, Double> minutosPorBarbero = reservas.stream()
             .collect(Collectors.groupingBy(
-                r -> r.getBarbero().getId(),
+                r -> r.getBarbero().getKeycloakId(),
                 Collectors.summingDouble(r -> r.getServicio().getDuracionMin())
             ));
 
@@ -44,14 +44,14 @@ public class ReporteService {
         List<RendimientoBarberoDTO> reporte = new ArrayList<>();
 
         for (Barbero b : todosBarberos) {
-            double minutosTrabajados = minutosPorBarbero.getOrDefault(b.getId(), 0.0);
+            double minutosTrabajados = minutosPorBarbero.getOrDefault(b.getKeycloakId(), 0.0);
             double horasTrabajadas = minutosTrabajados / 60.0;
-            horasTotales = calcularMinutosTotalesMes(b.getId(), mes, anio) / 60.0;
+            horasTotales = calcularMinutosTotalesMes(b.getKeycloakId(), mes, anio) / 60.0;
             double porcentaje = (horasTrabajadas / horasTotales) * 100; // RN-HU01-03
 
             reporte.add(new RendimientoBarberoDTO(
-                b.getId(),
-                b.getNombre() + " " + b.getApellido(),
+                b.getKeycloakId(),
+                b.getName() + " " + b.getLastName(),
                 Math.round(porcentaje * 100.0) / 100.0
             ));
         }
@@ -59,7 +59,7 @@ public class ReporteService {
     }
 
     // Endpoint para Barbero Individual (Reutiliza lógica HU-01)
-    public MetricasBarberoDTO obtenerMetricasBarbero(Long id, int mes, int anio) {
+    public MetricasBarberoDTO obtenerMetricasBarbero(String id, int mes, int anio) {
         if (!barberoRepository.existsById(id)) {
             throw new EntidadNoExisteException("Barbero con id " + id + " no existe");
         }
@@ -83,8 +83,8 @@ public class ReporteService {
         );
     }
 
-    private double calcularMinutosTotalesMes(Long barberoId, int mes, int anio) {
-        List<HorarioLaboral> horarios = workshiftRepository.findByBarberoId(barberoId);
+    private double calcularMinutosTotalesMes(String barberoId, int mes, int anio) {
+        List<HorarioLaboral> horarios = workshiftRepository.findByBarberoKeycloakId(barberoId);
         if (horarios.isEmpty()) return 160.0 * 60.0; // Fallback si no hay horarios definidos
 
         double minutosTotales = 0;
