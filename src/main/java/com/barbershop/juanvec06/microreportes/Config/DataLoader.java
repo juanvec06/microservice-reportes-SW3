@@ -60,12 +60,14 @@ public class DataLoader implements CommandLineRunner {
 
         // Create HorarioLaboral
         HorarioLaboral h1 = new HorarioLaboral();
+        h1.setId(1L);
         h1.setBarbero(b1);
         h1.setDiaSemana("FRIDAY");
         h1.setHoraInicio(startTime.withHour(10).withMinute(0));
         h1.setHoraFin(startTime.withHour(10).withMinute(30));
 
         HorarioLaboral h2 = new HorarioLaboral();
+        h2.setId(2L);
         h2.setBarbero(b1);
         h2.setDiaSemana("SATURDAY");
         h2.setHoraInicio(startTime.withHour(16).withMinute(0));

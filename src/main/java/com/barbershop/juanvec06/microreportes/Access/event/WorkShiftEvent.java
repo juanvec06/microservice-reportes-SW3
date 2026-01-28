@@ -21,28 +21,33 @@ public class WorkShiftEvent {
 
     @RabbitListener(queues = RabbitMQConfig.REPORTES_WORKSHIFT_QUEUE)
     public void handleWorkshiftEvent(WorkshiftEventDTO event) {
-        System.out.println("Recibido evento de Turno (Workshift): " + event.getId());
+        try {
+            System.out.println("Recibido evento de Turno (Workshift): " + event.getId());
 
-        HorarioLaboral workshift = workshiftRepository.findById(event.getId()).orElse(new HorarioLaboral());
-        workshift.setId(event.getId());
-        
-        workshift.setDiaSemana(event.getDayOfWeek());
-        
-        if (event.getStartTime() != null) {
-            workshift.setHoraInicio(event.getStartTime());
-        }
-        
-        if (event.getEndTime() != null) {
-            workshift.setHoraFin(event.getEndTime());
-        }
-        
-        if (event.getBarberId() != null) {
-            Barbero barbero = barberoRepository.findById(event.getBarberId()).orElse(null);
-            if (barbero != null) {
-                workshift.setBarbero(barbero);
+            HorarioLaboral workshift = workshiftRepository.findById(event.getId()).orElse(new HorarioLaboral());
+            workshift.setId(event.getId());
+            
+            workshift.setDiaSemana(event.getDayOfWeek());
+            
+            if (event.getStartTime() != null) {
+                workshift.setHoraInicio(event.getStartTime());
             }
-        }
+            
+            if (event.getEndTime() != null) {
+                workshift.setHoraFin(event.getEndTime());
+            }
+            
+            if (event.getBarberId() != null) {
+                Barbero barbero = barberoRepository.findById(event.getBarberId()).orElse(null);
+                if (barbero != null) {
+                    workshift.setBarbero(barbero);
+                }
+            }
 
-        workshiftRepository.save(workshift);
+            workshiftRepository.save(workshift);
+        } catch (Exception e) {
+            System.err.println("Error procesando evento de Workshift: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 }
